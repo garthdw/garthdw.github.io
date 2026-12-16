@@ -3,19 +3,430 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentation</title>
+<title>Documentation — docs.dewet.dev</title>
+<meta name="description" content="Documentation for open-source developer tools by Garth.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var theme = saved || (prefersDark ? "dark" : "light");
+  if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+})();
+</script>
 <style>
-:root { color-scheme: light dark; }
-body { max-width: 40rem; margin: 4rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
-li { margin: 0.75rem 0; }
+:root {
+  --bg: #f5f3ee;
+  --bg-elev: #faf9f5;
+  --bg-muted: #ebe7de;
+  --fg: #18181b;
+  --fg-muted: #5c5a54;
+  --border: #c9c4b8;
+  --border-strong: #18181b;
+  --accent: #0f4c81;
+  --accent-hover: #0a345a;
+
+  --font-display: "VT323", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #151513;
+  --bg-elev: #1d1d1a;
+  --bg-muted: #272722;
+  --fg: #e7e5dd;
+  --fg-muted: #9b978c;
+  --border: #383730;
+  --border-strong: #d4d1c5;
+  --accent: #7aa2f7;
+  --accent-hover: #9bb8ff;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.site-header {
+  border-bottom: 2px solid var(--border-strong);
+}
+
+.site-header .container {
+  padding-top: 18px;
+  padding-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.site-brand:hover {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.cursor {
+  display: inline-block;
+  width: 9px;
+  height: 1.55rem;
+  background: var(--fg);
+  animation: cursor-tick 1.05s steps(1, end) infinite;
+}
+
+@keyframes cursor-tick {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.site-nav a {
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+.theme-toggle {
+  appearance: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding: 3px 8px;
+  background: var(--bg-elev);
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-muted);
+  box-shadow: 2px 2px 0 var(--border-strong);
+}
+
+/* Main */
+main.container {
+  flex: 1;
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.intro-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  margin-bottom: 32px;
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  margin: 0 0 6px;
+  font-weight: 400;
+}
+
+.intro-text {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--fg-muted);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
+  margin: 0 0 10px;
+}
+
+/* Project / Docs list */
+.doc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.doc-item {
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+}
+
+.doc-item-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.doc-item-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  margin: 0;
+  font-weight: 400;
+}
+
+.doc-item-title a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.doc-item-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.doc-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.btn-link {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--bg-elev);
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+.btn-link:hover {
+  color: var(--fg);
+  background: var(--bg-muted);
+  text-decoration: none;
+  box-shadow: 2px 2px 0 var(--border-strong);
+}
+
+.btn-link.muted {
+  color: var(--fg-muted);
+  border-color: var(--border);
+}
+
+.btn-link.muted:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+.doc-summary {
+  margin: 6px 0 10px;
+  font-size: 0.95rem;
+  color: var(--fg-muted);
+}
+
+.doc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--fg-muted);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+
+.site-footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer-links a {
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
 </style>
 </head>
 <body>
-<h1>Documentation</h1>
-<ul>
-<li><a href="/semdiff/">semdiff</a>: a diff viewer for git that shows which functions, classes and keys changed. <a href="https://github.com/garthdw/semdiff">Source</a></li>
-<li><a href="/poorgit/">poorgit</a>: a terminal UI for git, where you can stage a function or a single statement with semdiff. <a href="https://github.com/garthdw/poorgit">Source</a></li>
-</ul>
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="/">
+      <span>docs.dewet.dev</span><span class="cursor" aria-hidden="true"></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="https://dewet.dev">blog</a>
+      <a href="https://github.com/garthdw">github</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">[dark]</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="intro-box" aria-label="Introduction">
+    <h1 class="intro-title">Documentation</h1>
+    <p class="intro-text">Guides, CLI references, and architecture notes for open-source developer tools.</p>
+  </section>
+
+  <h2 class="section-label">Projects</h2>
+  <ul class="doc-list">
+    <li class="doc-item">
+      <div class="doc-item-header">
+        <h3 class="doc-item-title"><a href="/semdiff/">semdiff</a></h3>
+        <div class="doc-item-actions">
+          <a class="btn-link" href="/semdiff/">[docs]</a>
+          <a class="btn-link muted" href="https://github.com/garthdw/semdiff">[source]</a>
+        </div>
+      </div>
+      <p class="doc-summary">A diff viewer for git that shows which functions, classes, and keys changed.</p>
+      <div class="doc-tags">
+        <span class="tag">#git</span>
+        <span class="tag">#diff</span>
+        <span class="tag">#cli</span>
+      </div>
+    </li>
+
+    <li class="doc-item">
+      <div class="doc-item-header">
+        <h3 class="doc-item-title"><a href="/poorgit/">poorgit</a></h3>
+        <div class="doc-item-actions">
+          <a class="btn-link" href="/poorgit/">[docs]</a>
+          <a class="btn-link muted" href="https://github.com/garthdw/poorgit">[source]</a>
+        </div>
+      </div>
+      <p class="doc-summary">A terminal UI for git, where you can stage a function or a single statement with semdiff.</p>
+      <div class="doc-tags">
+        <span class="tag">#rust</span>
+        <span class="tag">#tui</span>
+        <span class="tag">#git</span>
+      </div>
+    </li>
+  </ul>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 opensource_nobody</span>
+    <div class="footer-links">
+      <a href="https://dewet.dev">dewet.dev</a>
+      <a href="https://github.com/garthdw">github</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById("theme-toggle");
+  function sync() {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    btn.textContent = dark ? "[light]" : "[dark]";
+  }
+  sync();
+  btn.addEventListener("click", function () {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (dark) {
+      document.documentElement.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", "light"); } catch (e) {}
+    } else {
+      document.documentElement.setAttribute("data-theme", "dark");
+      try { localStorage.setItem("theme", "dark"); } catch (e) {}
+    }
+    sync();
+  });
+})();
+</script>
 </body>
 </html>
